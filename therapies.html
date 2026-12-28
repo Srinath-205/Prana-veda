@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-heading-reveal="fade" data-curve="out">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Therapies — Prana Veda Naturopathy &amp; Yoga Therapy Center</title>
+  <meta name="description" content="Explore all 12 physician-guided therapies including naturopathic evaluation, yoga chikitsa, hydrotherapy, mineral clay packs, acupuncture, warm oil abhyanga, and nutrition.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/sanctuary.css?v=20">
+  <script src="js/theme.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="pv-header" id="top-header">
+    <div class="pv-header-inner">
+      <a class="pv-brand" href="index.html">
+        <span class="pv-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 14c-4.5 0-7-3-7-7 4 0 7 2.5 7 7Z"/><path d="M12 11c4.5 0 7-3 7-7-4 0-7 2.5-7 7Z"/></svg>
+        </span>
+        <span class="pv-brand-text"><strong>Prana Veda</strong><span>Naturopathy &amp; Yoga</span></span>
+      </a>
+      <button type="button" class="pv-mobile-toggle" id="mobile-nav-btn" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="pv-nav" id="primary-nav" aria-label="Primary">
+        <div class="pv-dropdown">
+          <button type="button" class="pv-dropdown-trigger" aria-expanded="false">
+            Home 1
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="pv-dropdown-menu" role="menu">
+            <a href="index.html" role="menuitem">Home 1 — The Natural Path<span>Editorial hero &amp; sticky card stack</span></a>
+            <a href="home2.html" role="menuitem">Home 2 — A Space to Reconnect<span>Full-bleed sanctuary &amp; daily rhythm</span></a>
+          </div>
+        </div>
+        <a href="therapies.html" aria-current="page">Therapies</a>
+        <a href="physiotherapy.html">Physiotherapy</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="pv-header-actions">
+        <button type="button" class="dir-btn" data-dir-toggle aria-pressed="false" title="Switch layout right to left">RTL</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="pv-btn outline small" href="login.html">Login</a>
+        <a class="pv-btn small" href="dashboard.html#book">Book a Therapy</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="inner-hero" aria-label="Therapies overview">
+      <div class="inner-hero-bg" aria-hidden="true">
+        <img src="assets/therapy-hydrotherapy.jpg" width="1400" height="933" alt="">
+      </div>
+      <div class="inner-hero-scrim" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="inner-hero-inner">
+          <h1>Therapies &amp; Session Fees</h1>
+          <p>Twelve drugless modalities listed with exact duration, suite, attending physician, and per-session fee in INR. Most patients begin with a 60-minute initial evaluation (₹1,200).</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-wrap" style="padding-block-start:1rem;">
+      <div class="filter-bar" role="region" aria-label="Filter therapies by category">
+        <div class="filter-tabs" id="therapy-filters"></div>
+        <div class="therapy-tools">
+          <input type="search" id="therapy-search" class="therapy-search" placeholder="Search therapies..." aria-label="Search therapies">
+          <span class="filter-count" id="therapy-count" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <section class="therapy-grid" id="therapy-directory" aria-label="Therapy catalog"></section>
+
+    <section style="margin-block-start:clamp(3rem,6vw,4.5rem);" aria-labelledby="prep-heading">
+      <h2 id="prep-heading" class="display-font" style="font-size:clamp(1.85rem,2.8vw,2.4rem);margin:0;">Before your first session</h2>
+      <div class="prep-grid">
+        <div class="prep-item">
+          <h3>Arrive 15 minutes early</h3>
+          <p>Allows time for intake paperwork, herbal water, and baseline blood pressure checks before water or heat care.</p>
+        </div>
+        <div class="prep-item">
+          <h3>Wear loose cotton clothing</h3>
+          <p>Bring comfortable garments for yoga and breathwork. Clean robes and cotton towels are provided for hydrotherapy and oil rooms.</p>
+        </div>
+        <div class="prep-item">
+          <h3>Bring recent lab reports</h3>
+          <p>Optional, but helpful if you are managing thyroid, blood pressure, or digestive conditions alongside your primary physician.</p>
+        </div>
+        <div class="prep-item">
+          <h3>Clear itemized receipts</h3>
+          <p>Every booked session generates a printable INR invoice inside your patient dashboard for personal or tax records.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Recommended Therapy Pairings -->
+    <section id="pairing-guide" style="margin-block-start:clamp(3rem,6vw,4.5rem);" aria-labelledby="pair-heading">
+      <div class="pv-section-head">
+        <div>
+          <span class="pv-kicker">Clinical Synergy</span>
+          <h2 id="pair-heading">Popular therapy pairings</h2>
+        </div>
+        <p>Physicians often pair two complementary modalities on the same morning for deeper, gentler relief.</p>
+      </div>
+      <div class="tier-grid">
+        <article class="cond-card">
+          <span class="pv-kicker">Spine &amp; Lower Back</span>
+          <h3>Spinal Bath + Herbal Poultice</h3>
+          <p>Alternating thermal water eases nerve tension first, letting steamed botanical compresses loosen deep lumbar tissue comfortably.</p>
+        </article>
+        <article class="cond-card">
+          <span class="pv-kicker">Rest &amp; Sleep</span>
+          <h3>Abhyanga + Yoga Nidra</h3>
+          <p>Warm sesame oil calms sensory fatigue while guided lying body-scan rest helps shift the nervous system into deep recovery.</p>
+        </article>
+        <article class="cond-card">
+          <span class="pv-kicker">Digestion &amp; Heat</span>
+          <h3>Mineral Clay + Nutrition Consult</h3>
+          <p>Cooling abdominal mud packs settle sluggish digestion alongside a practical 7-day whole-food meal template.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW: Contraindications & Safety Notes -->
+    <section id="safety" style="margin-block-start:clamp(3rem,6vw,4.5rem);" aria-labelledby="safety-heading">
+      <div class="pv-section-head">
+        <div>
+          <span class="pv-kicker">Safety First</span>
+          <h2 id="safety-heading">Precautions &amp; clinical boundaries</h2>
+        </div>
+        <p>Every modality is adjusted after reviewing your health history. Inform your attending physician before booking if any apply.</p>
+      </div>
+      <div class="schedule-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Condition</th><th>Recommended Adjustment</th><th>Clearance Needed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>High fever or acute infection</strong></td><td>Postpone hydrotherapy, mud packs, and warm oil sessions until recovered</td><td>Rest &amp; primary care first</td></tr>
+            <tr><td><strong>Pregnancy (all trimesters)</strong></td><td>Modified bolster yoga, gentle breathwork, no deep abdominal clay or hot baths</td><td>Attending OB-GYN note</td></tr>
+            <tr><td><strong>Uncontrolled blood pressure</strong></td><td>Neutral-temperature water only; avoid extreme hot/cold immersion</td><td>Physician check-in at desk</td></tr>
+            <tr><td><strong>Recent surgery (under 8 weeks)</strong></td><td>Gentle guided rest &amp; nutrition only; defer joint loading</td><td>Surgeon clearance letter</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NEW: Multi-Session Passes -->
+    <section id="session-bundles" style="margin-block-start:clamp(3rem,6vw,4.5rem);" aria-labelledby="bundles-heading">
+      <div class="pv-section-head">
+        <div>
+          <span class="pv-kicker">Flexible Pricing</span>
+          <h2 id="bundles-heading">Single visits &amp; multi-session packs</h2>
+        </div>
+        <p>Start with one drop-in session or bundle repeat therapies at transparent INR rates with no hidden membership fees.</p>
+      </div>
+      <div class="tier-grid">
+        <article class="cond-card">
+          <span class="pv-kicker">Drop-In · No Commitment</span>
+          <h3>Single Session</h3>
+          <p>Pay per visit (₹750 – ₹1,800) for any modality on the catalog. Includes suite linens, warm herbal infusion, and an itemized receipt.</p>
+        </article>
+        <article class="cond-card">
+          <span class="pv-kicker">5 Sessions · Save 10%</span>
+          <h3>Care Pack (60-Day Validity)</h3>
+          <p>Mix and match hydrotherapy, yoga chikitsa, mineral clay, or breathwork across two months with priority morning slots.</p>
+        </article>
+        <article class="cond-card">
+          <span class="pv-kicker">10 Sessions · Save 18%</span>
+          <h3>Restoration Pack (90-Day Validity)</h3>
+          <p>Ideal for steady back recovery or sleep resets. Includes one complimentary 30-minute mid-plan physician progress review.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW: Post-Therapy Recovery Rhythm -->
+    <section id="aftercare" style="margin-block-start:clamp(3rem,6vw,4.5rem);" aria-labelledby="aftercare-heading">
+      <h2 id="aftercare-heading" class="display-font" style="font-size:clamp(1.85rem,2.8vw,2.4rem);margin:0;">After your session</h2>
+      <div class="prep-grid">
+        <div class="prep-item">
+          <h3>Sip warm fluids</h3>
+          <p>Rehydrate with room-temperature or warm water for the first hour after hydrotherapy, clay packs, or warm oil work.</p>
+        </div>
+        <div class="prep-item">
+          <h3>Keep meals light</h3>
+          <p>Wait 45 to 60 minutes before eating, choosing warm, simple home foods instead of iced drinks or heavy fried dishes.</p>
+        </div>
+        <div class="prep-item">
+          <h3>Pause intense workouts</h3>
+          <p>Skip high-intensity gym training for the rest of the day so your muscles and nervous system can absorb the session calmly.</p>
+        </div>
+        <div class="prep-item">
+          <h3>Track your response</h3>
+          <p>Log sleep quality, soreness, and daily checklist items in your Patient Dashboard so your doctor can fine-tune the next visit.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="pv-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="pv-brand" href="index.html" style="margin-block-end:0.9rem;">
+            <span class="pv-brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c-4.5 0-7-3-7-7 4 0 7 2.5 7 7Z"/><path d="M12 11c4.5 0 7-3 7-7-4 0-7 2.5-7 7Z"/></svg></span>
+            <span class="pv-brand-text"><strong>Prana Veda</strong><span>Naturopathy &amp; Yoga</span></span>
+          </a>
+          <p style="margin:0;font-size:0.92rem;color:var(--muted);max-inline-size:34ch;">Physician-guided naturopathy and yoga therapy in a quiet garden sanctuary. NABH Accredited · BNYS Certified Physicians.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Home 1 — Natural Path</a></li>
+            <li><a href="home2.html">Home 2 — Reconnect</a></li>
+            <li><a href="therapies.html">Therapies</a></li>
+            <li><a href="physiotherapy.html">Physiotherapy</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Therapies</h3>
+          <ul>
+            <li><a href="therapies.html#consultation">Initial Consultation</a></li>
+            <li><a href="therapies.html#yoga-chikitsa">Yoga Chikitsa</a></li>
+            <li><a href="therapies.html#hydrotherapy">Hydrotherapy</a></li>
+            <li><a href="therapies.html#mud-therapy">Mineral Mud &amp; Clay</a></li>
+            <li><a href="therapies.html#acupuncture">Acupuncture</a></li>
+            <li><a href="therapies.html#nutrition">Nutrition Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Center &amp; Hours</h3>
+          <ul>
+            <li>42 Banyan Grove Road, Indiranagar</li>
+            <li class="tabular">+91 80 4123 8890</li>
+            <li><a href="mailto:care@pranaveda.in">care@pranaveda.in</a></li>
+            <li>Mon – Sat: 6:30 AM – 7:30 PM</li>
+            <li>Sun: 8:00 AM – 1:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Prana Veda Naturopathy &amp; Yoga Therapy Center. Sample demo website.</span>
+        <div class="footer-legal">
+          <a href="#privacy" data-legal="privacy">Privacy notice</a>
+          <a href="#terms" data-legal="terms">Terms of care</a>
+          <a href="#disclaimer" data-legal="disclaimer">Medical disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Details Modal -->
+  <dialog id="therapy-detail-dialog" class="pv-dialog" aria-labelledby="td-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="td-title"></h2>
+          <p id="td-meta" style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--accent);"></p>
+        </div>
+        <button type="button" class="dialog-close" data-close-td>Close</button>
+      </div>
+      <img id="td-img" src="" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);">
+      <p id="td-summary" style="margin:0;color:var(--ink-body);"></p>
+      <p id="td-detail" style="margin:0;font-size:0.92rem;color:var(--muted);"></p>
+      <div id="td-doctor-row" class="notice" style="margin:0;font-size:0.88rem;"></div>
+      <div class="dialog-actions">
+        <button type="button" class="pv-btn outline small" data-close-td>Close</button>
+        <a id="td-book-btn" class="pv-btn small" href="dashboard.html#book">Book This Therapy</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/store.js?v=2"></script>
+  <script src="js/site.js?v=5" defer></script>
+  <script type="module" src="js/motion.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const data = window.PRANAVEDA_DATA;
+      const store = window.PranaVedaStore;
+
+      const header = document.getElementById("top-header");
+      const mBtn = document.getElementById("mobile-nav-btn");
+      mBtn.addEventListener("click", () => {
+        const open = header.classList.toggle("nav-open");
+        mBtn.setAttribute("aria-expanded", String(open));
+        mBtn.textContent = open ? "Close" : "Menu";
+      });
+
+      const filtersEl = document.getElementById("therapy-filters");
+      const searchEl = document.getElementById("therapy-search");
+      const listEl = document.getElementById("therapy-directory");
+      const countEl = document.getElementById("therapy-count");
+      const tdDialog = document.getElementById("therapy-detail-dialog");
+      let activeCategory = "all";
+      let searchQuery = "";
+
+      function openTherapyModal(id) {
+        const t = data.therapies.find((x) => x.id === id);
+        if (!t) return;
+        const doc = data.doctors.find((d) => d.id === t.defaultDoctor);
+        document.getElementById("td-title").textContent = t.name;
+        document.getElementById("td-meta").textContent =
+          t.categoryLabel + " · " + t.duration + " · " + store.formatMoney(t.price) + " / " + t.unit + " · " + t.room;
+        const img = document.getElementById("td-img");
+        img.src = t.image;
+        img.alt = t.alt;
+        document.getElementById("td-summary").textContent = t.summary;
+        document.getElementById("td-detail").textContent = t.detail;
+        document.getElementById("td-doctor-row").textContent = doc
+          ? "Attending physician: " + doc.name + " (" + doc.credentials + ") · Available: " + doc.availability
+          : "Assigned to the first available BNYS physician.";
+        document.getElementById("td-book-btn").href = "dashboard.html?therapy=" + t.id + "#book";
+        tdDialog.showModal();
+      }
+
+      tdDialog.querySelectorAll("[data-close-td]").forEach((btn) => {
+        btn.addEventListener("click", () => tdDialog.close());
+      });
+      tdDialog.addEventListener("click", (e) => {
+        if (e.target === tdDialog) tdDialog.close();
+      });
+
+      function renderFilters() {
+        filtersEl.innerHTML = data.categories
+          .map((cat) => '<button type="button" class="filter-tab" data-cat="' + cat.id + '" aria-pressed="' + String(cat.id === activeCategory) + '">' + cat.label + "</button>")
+          .join("");
+        filtersEl.querySelectorAll(".filter-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      const pairedMap = {
+        consultation: ["nutrition", "yoga-chikitsa", "hydrotherapy"],
+        nutrition: ["consultation", "mud-therapy", "pranayama"],
+        "breath-rest": ["abhyanga", "restorative-yoga"],
+        "hydro-earth": ["herbal-compress", "yoga-chikitsa"],
+        yoga: ["pranayama"],
+        "herbal-touch": ["hydrotherapy"]
+      };
+
+      function buildCard(t, extraClass, badgeHtml) {
+        return (
+          '<article class="therapy-card' + extraClass + '" id="' + t.id + '">' +
+          '<div class="therapy-card-media">' +
+          '<img src="' + t.image + '" width="600" height="375" loading="lazy" alt="' + t.alt + '">' +
+          badgeHtml +
+          "</div>" +
+          '<div class="therapy-card-body">' +
+          '<span class="therapy-cat">' + t.categoryLabel + "</span>" +
+          "<h2>" + t.name + "</h2>" +
+          '<p class="therapy-card-summary">' + t.summary + "</p>" +
+          '<div class="therapy-card-meta">' +
+          '<span class="therapy-price">' + store.formatMoney(t.price) + "</span>" +
+          '<span class="therapy-duration">' + t.duration + "</span>" +
+          "</div>" +
+          '<div class="therapy-card-actions">' +
+          '<button type="button" class="pv-btn outline small" data-td="' + t.id + '">Details</button>' +
+          '<a class="pv-btn small" href="dashboard.html?therapy=' + t.id + '#book">Book</a>' +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function renderGrid() {
+        if (searchQuery) {
+          const matches = data.therapies.filter((t) => {
+            if (activeCategory !== "all" && t.category !== activeCategory) return false;
+            const hay = (t.name + " " + t.categoryLabel + " " + t.summary + " " + t.room).toLowerCase();
+            return hay.includes(searchQuery);
+          });
+          countEl.textContent = matches.length + " match" + (matches.length === 1 ? "" : "es");
+          if (!matches.length) {
+            listEl.innerHTML = '<div class="therapy-empty">No therapies match "' + searchQuery.replace(/</g, "&lt;") + '". Clear the search or select All therapies.</div>';
+            return;
+          }
+          listEl.innerHTML = matches.map((t) => buildCard(t, "", "")).join("");
+        } else if (activeCategory === "all") {
+          countEl.textContent = "All " + data.therapies.length + " therapies";
+          listEl.innerHTML = data.therapies.map((t) => buildCard(t, "", "")).join("");
+        } else {
+          const primary = data.therapies.filter((t) => t.category === activeCategory);
+          const pairIds = pairedMap[activeCategory] || [];
+          const paired = pairIds
+            .map((id) => data.therapies.find((t) => t.id === id))
+            .filter((t) => t && t.category !== activeCategory);
+          const activeLabel = (data.categories.find((c) => c.id === activeCategory) || {}).label || "";
+          countEl.textContent = primary.length + " in " + activeLabel;
+          listEl.innerHTML =
+            primary.map((t) => buildCard(t, " is-primary", "")).join("") +
+            paired.map((t) => buildCard(t, " is-paired", "")).join("");
+        }
+
+        listEl.querySelectorAll("[data-td]").forEach((btn) => {
+          btn.addEventListener("click", () => openTherapyModal(btn.getAttribute("data-td")));
+        });
+      }
+
+      searchEl.addEventListener("input", () => {
+        searchQuery = searchEl.value.trim().toLowerCase();
+        renderGrid();
+      });
+
+      renderFilters();
+      renderGrid();
+
+      if (window.location.hash) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: "auto" });
+          target.classList.add("is-target");
+        }
+      }
+    });
+  </script>
+</body>
+</html>

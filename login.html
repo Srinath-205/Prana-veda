@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Portal Login — Prana Veda Naturopathy &amp; Yoga Therapy Center</title>
+  <meta name="description" content="Sign in or register for the Prana Veda patient portal to book therapies, follow your treatment plan, and print itemized INR receipts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/sanctuary.css?v=20">
+  <script src="js/theme.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="pv-header" id="top-header">
+    <div class="pv-header-inner">
+      <a class="pv-brand" href="index.html">
+        <span class="pv-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 14c-4.5 0-7-3-7-7 4 0 7 2.5 7 7Z"/><path d="M12 11c4.5 0 7-3 7-7-4 0-7 2.5-7 7Z"/></svg>
+        </span>
+        <span class="pv-brand-text"><strong>Prana Veda</strong><span>Naturopathy &amp; Yoga</span></span>
+      </a>
+      <button type="button" class="pv-mobile-toggle" id="mobile-nav-btn" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="pv-nav" id="primary-nav" aria-label="Primary">
+        <div class="pv-dropdown">
+          <button type="button" class="pv-dropdown-trigger" aria-expanded="false">
+            Home 1
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="pv-dropdown-menu" role="menu">
+            <a href="index.html" role="menuitem">Home 1 — The Natural Path<span>Editorial hero &amp; sticky card stack</span></a>
+            <a href="home2.html" role="menuitem">Home 2 — A Space to Reconnect<span>Full-bleed sanctuary &amp; daily rhythm</span></a>
+          </div>
+        </div>
+        <a href="therapies.html">Therapies</a>
+        <a href="physiotherapy.html">Physiotherapy</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="pv-header-actions">
+        <button type="button" class="dir-btn" data-dir-toggle aria-pressed="false" title="Switch layout right to left">RTL</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="pv-btn outline small" href="index.html">Back to Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="login-shell">
+    <aside class="login-aside">
+      <img class="login-aside-photo" src="assets/hero-herbal-still.jpg" width="600" height="800" alt="Herbal infusion, linen compress, and eucalyptus leaf on limestone in soft daylight">
+      <blockquote>Keep your appointments, treatment plans, and itemized ₹ receipts in one quiet place.</blockquote>
+      <ul class="login-points">
+        <li>Book individual therapies with live overlap checking</li>
+        <li>Follow daily treatment checklists and recovery readings</li>
+        <li>View, print as PDF, or download itemized clinic receipts</li>
+      </ul>
+    </aside>
+
+    <div class="login-main">
+      <section class="login-panel" aria-labelledby="login-heading">
+        <h1 id="login-heading">Patient Portal</h1>
+        <p>Sign in to view your appointments, treatment plan, and itemized ₹ receipts.</p>
+
+        <div class="tab-switch" role="tablist" aria-label="Portal access mode">
+          <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="panel-signin">Sign In</button>
+          <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register">New Patient Registration</button>
+        </div>
+
+      <div id="portal-feedback" role="status" aria-live="polite" hidden style="margin-block-end:1rem;"></div>
+
+      <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+        <form id="signin-form" class="field-grid" novalidate>
+          <div class="field">
+            <label for="si-email">Email or phone number</label>
+            <input id="si-email" name="email" type="text" autocomplete="username" placeholder="kavya.menon@example.com" required>
+          </div>
+          <div class="field">
+            <label for="si-password">Password</label>
+            <div class="password-wrap">
+              <input id="si-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle" id="toggle-si-pw" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div class="login-row">
+            <label class="checkbox-row" style="margin:0;">
+              <input type="checkbox" id="si-remember" checked>
+              <span>Keep me signed in on this device</span>
+            </label>
+            <button type="button" id="open-forgot" style="background:none;border:0;padding:0;font:inherit;font-size:0.88rem;cursor:pointer;color:var(--accent);">Forgot password?</button>
+          </div>
+          <button type="submit" class="pv-btn">Sign in to dashboard</button>
+        </form>
+
+        <div class="or-divider"><span>Or continue with</span></div>
+
+        <div class="social-auth-stack">
+          <div class="social-auth-row">
+            <button type="button" class="social-auth-btn" id="google-signin-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              <span>Google</span>
+            </button>
+            <button type="button" class="social-auth-btn" id="apple-signin-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+              </svg>
+              <span>Apple</span>
+            </button>
+          </div>
+          <button type="button" class="social-auth-btn" id="demo-signin-btn">One-Click Demo Sign In →</button>
+        </div>
+
+        <p class="login-switch-note">First time visiting Prana Veda? <button type="button" id="switch-to-register">Create your patient account</button></p>
+      </div>
+
+      <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form id="register-form" class="field-grid" novalidate>
+          <div class="field">
+            <label for="reg-name">Full legal name</label>
+            <input id="reg-name" name="name" type="text" autocomplete="name" placeholder="Kavya Menon" required>
+          </div>
+          <div class="field-row-2">
+            <div class="field">
+              <label for="reg-email">Email address</label>
+              <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </div>
+            <div class="field">
+              <label for="reg-phone">Phone number</label>
+              <input id="reg-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98450 00000" required>
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field">
+              <label for="reg-password">Create password</label>
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Confirm password</label>
+              <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat password" required>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="reg-consent" required>
+            <span>I understand this is a local demo portal and agree to store my sample profile in this browser.</span>
+          </label>
+          <button type="submit" class="pv-btn">Create account and continue</button>
+        </form>
+      </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="forgot-dialog" class="pv-dialog" aria-labelledby="forgot-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="forgot-title">Reset portal password</h2>
+        <button type="button" class="dialog-close" data-close-forgot>Close</button>
+      </div>
+      <p style="margin:0;color:var(--muted);font-size:0.94rem;">Enter your registered email below to receive password reset instructions from our care desk.</p>
+      <form id="forgot-form" class="field-grid" novalidate>
+        <div class="field">
+          <label for="fp-email">Registered email address</label>
+          <input id="fp-email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div id="fp-feedback" role="status" hidden></div>
+        <div class="dialog-actions" style="border-top:0;padding-block-start:0;">
+          <button type="button" class="pv-btn outline small" data-close-forgot>Cancel</button>
+          <button type="submit" class="pv-btn small">Send reset link</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/store.js?v=2"></script>
+  <script src="js/site.js?v=5" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const store = window.PranaVedaStore;
+      const params = new URLSearchParams(window.location.search);
+      const nextUrl = params.get("next") || "dashboard.html";
+
+      const header = document.getElementById("top-header");
+      const mBtn = document.getElementById("mobile-nav-btn");
+      mBtn.addEventListener("click", () => {
+        const open = header.classList.toggle("nav-open");
+        mBtn.setAttribute("aria-expanded", String(open));
+        mBtn.textContent = open ? "Close" : "Menu";
+      });
+
+      const feedback = document.getElementById("portal-feedback");
+      function showFeedback(type, msg) {
+        feedback.hidden = false;
+        feedback.className = "notice " + type;
+        feedback.textContent = msg;
+      }
+
+      function goNext() {
+        if (nextUrl && !nextUrl.startsWith("http") && !nextUrl.startsWith("//")) {
+          window.location.href = nextUrl;
+        } else {
+          window.location.href = "dashboard.html";
+        }
+      }
+
+      const tabSignin = document.getElementById("tab-signin");
+      const tabRegister = document.getElementById("tab-register");
+      const panelSignin = document.getElementById("panel-signin");
+      const panelRegister = document.getElementById("panel-register");
+      function selectTab(which) {
+        const isSign = which === "signin";
+        tabSignin.setAttribute("aria-selected", String(isSign));
+        tabRegister.setAttribute("aria-selected", String(!isSign));
+        panelSignin.hidden = !isSign;
+        panelRegister.hidden = isSign;
+        feedback.hidden = true;
+      }
+      tabSignin.addEventListener("click", () => selectTab("signin"));
+      tabRegister.addEventListener("click", () => selectTab("register"));
+
+      const pwInput = document.getElementById("si-password");
+      const pwToggle = document.getElementById("toggle-si-pw");
+      pwToggle.addEventListener("click", () => {
+        const isHidden = pwInput.type === "password";
+        pwInput.type = isHidden ? "text" : "password";
+        pwToggle.textContent = isHidden ? "Hide" : "Show";
+      });
+
+      document.getElementById("signin-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("si-email").value.trim();
+        const pw = pwInput.value;
+        if (!email) return showFeedback("error", "Enter your email address or phone number.");
+        if (!pw || pw.length < 4) return showFeedback("error", "Enter your password (at least 4 characters), or use the demo patient button below.");
+        store.signInEmail(email);
+        goNext();
+      });
+
+      document.getElementById("google-signin-btn").addEventListener("click", () => {
+        store.signInEmail("google.patient@pranaveda.in");
+        goNext();
+      });
+
+      document.getElementById("apple-signin-btn").addEventListener("click", () => {
+        store.signInEmail("apple.patient@pranaveda.in");
+        goNext();
+      });
+
+      document.getElementById("demo-signin-btn").addEventListener("click", () => {
+        store.signInDemo();
+        goNext();
+      });
+
+      document.getElementById("switch-to-register").addEventListener("click", () => {
+        selectTab("register");
+      });
+
+      document.getElementById("register-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("reg-name").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const pw = document.getElementById("reg-password").value;
+        const confirm = document.getElementById("reg-confirm").value;
+        const consent = document.getElementById("reg-consent").checked;
+        if (!name) return showFeedback("error", "Enter your full legal name.");
+        if (!email || !email.includes("@")) return showFeedback("error", "Enter a valid email address.");
+        if (!phone) return showFeedback("error", "Enter a phone number for appointment updates.");
+        if (pw.length < 6) return showFeedback("error", "Choose a password with at least 6 characters.");
+        if (pw !== confirm) return showFeedback("error", "Passwords do not match. Re-enter both fields.");
+        if (!consent) return showFeedback("error", "Check the local demo storage notice to create your account.");
+        store.registerPatient({ name, email, phone });
+        goNext();
+      });
+
+      const forgotDialog = document.getElementById("forgot-dialog");
+      document.getElementById("open-forgot").addEventListener("click", () => forgotDialog.showModal());
+      forgotDialog.querySelectorAll("[data-close-forgot]").forEach((btn) => btn.addEventListener("click", () => forgotDialog.close()));
+      forgotDialog.addEventListener("click", (e) => { if (e.target === forgotDialog) forgotDialog.close(); });
+      const forgotForm = document.getElementById("forgot-form");
+      const fpFeedback = document.getElementById("fp-feedback");
+      forgotForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const em = document.getElementById("fp-email").value.trim();
+        if (!em || !em.includes("@")) {
+          fpFeedback.hidden = false;
+          fpFeedback.className = "notice error";
+          fpFeedback.textContent = "Enter a valid email address.";
+          return;
+        }
+        fpFeedback.hidden = false;
+        fpFeedback.className = "notice ok";
+        fpFeedback.textContent = "Reset instructions sent to " + em + ".";
+        forgotForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>

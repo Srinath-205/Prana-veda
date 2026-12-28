@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-heading-reveal="fade" data-curve="out">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctors — Prana Veda Naturopathy &amp; Yoga Therapy Center</title>
+  <meta name="description" content="Meet Prana Veda's six BNYS-certified physicians and yoga therapy specialists, with credentials, consultation days, and direct booking links.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/sanctuary.css?v=20">
+  <script src="js/theme.js?v=2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="pv-header" id="top-header">
+    <div class="pv-header-inner">
+      <a class="pv-brand" href="index.html">
+        <span class="pv-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 14c-4.5 0-7-3-7-7 4 0 7 2.5 7 7Z"/><path d="M12 11c4.5 0 7-3 7-7-4 0-7 2.5-7 7Z"/></svg>
+        </span>
+        <span class="pv-brand-text"><strong>Prana Veda</strong><span>Naturopathy &amp; Yoga</span></span>
+      </a>
+      <button type="button" class="pv-mobile-toggle" id="mobile-nav-btn" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="pv-nav" id="primary-nav" aria-label="Primary">
+        <div class="pv-dropdown">
+          <button type="button" class="pv-dropdown-trigger" aria-expanded="false">
+            Home 1
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="pv-dropdown-menu" role="menu">
+            <a href="index.html" role="menuitem">Home 1 — The Natural Path<span>Editorial hero &amp; sticky card stack</span></a>
+            <a href="home2.html" role="menuitem">Home 2 — A Space to Reconnect<span>Full-bleed sanctuary &amp; daily rhythm</span></a>
+          </div>
+        </div>
+        <a href="therapies.html">Therapies</a>
+        <a href="physiotherapy.html">Physiotherapy</a>
+        <a href="doctors.html" aria-current="page">Doctors</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="pv-header-actions">
+        <button type="button" class="dir-btn" data-dir-toggle aria-pressed="false" title="Switch layout right to left">RTL</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="pv-btn outline small" href="login.html">Login</a>
+        <a class="pv-btn small" href="dashboard.html#book">Book a Therapy</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="inner-hero" aria-label="Doctors overview">
+      <div class="inner-hero-bg" aria-hidden="true">
+        <img src="assets/hero-yoga-shala.jpg" width="1400" height="933" alt="">
+      </div>
+      <div class="inner-hero-scrim" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="inner-hero-inner">
+          <h1>Meet Our Doctors &amp; Practitioners</h1>
+          <p>Six BNYS-certified naturopathic physicians and yoga therapy specialists bringing clinical training and unhurried guidance to every visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-wrap" style="padding-block-start:1rem;">
+      <div class="filter-bar" role="region" aria-label="Filter physicians by specialty">
+        <div class="filter-tabs" id="doctor-filters"></div>
+        <span class="filter-count" id="doctor-count" aria-live="polite"></span>
+      </div>
+
+      <section class="doctors-grid" id="doctors-directory" aria-label="Physicians"></section>
+
+      <!-- NEW: Weekly Consultation Timetable -->
+      <section style="margin-block-start:clamp(3rem,6vw,4.5rem);" id="timetable" aria-labelledby="timetable-heading">
+        <div class="pv-section-head">
+          <div>
+            <span class="pv-kicker">Weekly Availability</span>
+            <h2 id="timetable-heading">Physician consultation timetable</h2>
+          </div>
+          <p>Morning slots open at 6:30 AM and afternoon slots close at 7:00 PM. Confirm exact open hours inside the Patient Dashboard.</p>
+        </div>
+        <div class="schedule-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Physician</th><th>Focus</th><th>Morning (7:00 AM – 12:30 PM)</th><th>Afternoon (2:30 – 7:00 PM)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Dr. Arun Sharma</strong></td><td>Chief Director · Hydro &amp; Detox</td><td>Mon, Wed, Fri</td><td>Mon, Wed</td></tr>
+              <tr><td><strong>Dr. Priya Nair</strong></td><td>Yoga Therapy &amp; Spine</td><td>Mon – Sat</td><td>—</td></tr>
+              <tr><td><strong>Dr. Meera Patel</strong></td><td>Acupuncture &amp; Earth Care</td><td>Tue, Thu, Sat</td><td>Tue, Thu</td></tr>
+              <tr><td><strong>Dr. Kavita Sen</strong></td><td>Clinical Nutrition</td><td>Mon, Tue, Thu</td><td>Thu</td></tr>
+              <tr><td><strong>Dr. Rajesh Verma</strong></td><td>Rehab, Fitness &amp; Fasting</td><td>Wed, Fri, Sat</td><td>Wed, Fri</td></tr>
+              <tr><td><strong>Dr. Sunita Rao</strong></td><td>Sleep &amp; Lifestyle Medicine</td><td>Tue, Thu, Sun</td><td>Tue</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NEW: Clinical Standards -->
+      <section style="margin-block-start:clamp(3rem,6vw,4.5rem);" id="standards" aria-labelledby="standards-heading">
+        <div class="pv-section-head">
+          <div>
+            <span class="pv-kicker">Training &amp; Ethics</span>
+            <h2 id="standards-heading">How our physicians practice</h2>
+          </div>
+        </div>
+        <div class="info-trio">
+          <article class="info-card">
+            <span class="pv-kicker">01 · Credentials</span>
+            <h3>BNYS Medical Degrees</h3>
+            <p>All six resident practitioners hold recognized 5.5-year Bachelor of Naturopathy &amp; Yogic Sciences degrees with clinical specializations.</p>
+          </article>
+          <article class="info-card">
+            <span class="pv-kicker">02 · Transparency</span>
+            <h3>No Unnecessary Packages</h3>
+            <p>Single sessions are always available alongside structured multi-day plans, with exact INR fees shared before booking.</p>
+          </article>
+          <article class="info-card">
+            <span class="pv-kicker">03 · Continuity</span>
+            <h3>Shared Case Notes</h3>
+            <p>If your primary physician is off-duty, colleagues access the same intake notes so posture limits and allergies carry forward safely.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- NEW: First 60-Minute Consultation Flow -->
+      <section style="margin-block-start:clamp(3rem,6vw,4.5rem);" id="first-visit-flow" aria-labelledby="flow-heading">
+        <div class="pv-section-head">
+          <div>
+            <span class="pv-kicker">What To Expect</span>
+            <h2 id="flow-heading">Inside your first 60-minute consult</h2>
+          </div>
+          <p>Unhurried one-on-one evaluations designed to understand daily habits before prescribing any therapy suite.</p>
+        </div>
+        <div class="prep-grid">
+          <div class="prep-item">
+            <h3>1. History &amp; sleep review</h3>
+            <p>A calm 20-minute conversation covering energy dips, digestion, work hours, current prescriptions, and recent blood work.</p>
+          </div>
+          <div class="prep-item">
+            <h3>2. Posture &amp; breath check</h3>
+            <p>Gentle visual screening for neck, shoulder, or lumbar stiffness alongside resting breath rhythm and blood pressure.</p>
+          </div>
+          <div class="prep-item">
+            <h3>3. Modality pairing plan</h3>
+            <p>Clear guidance on which therapies suit you now, what to skip, and whether a single visit or short series makes sense.</p>
+          </div>
+          <div class="prep-item">
+            <h3>4. Take-home checklist</h3>
+            <p>Four practical daily habits synced straight to your Patient Dashboard so progress continues between studio appointments.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW: Condition-to-Physician Guide -->
+      <section style="margin-block-start:clamp(3rem,6vw,4.5rem);" id="specialties-matrix" aria-labelledby="matrix-heading">
+        <div class="pv-section-head">
+          <div>
+            <span class="pv-kicker">Who To Book</span>
+            <h2 id="matrix-heading">Common concerns &amp; lead physicians</h2>
+          </div>
+          <p>Unsure who fits your concern best? Use this quick guide or begin with an initial consultation with Dr. Arun Sharma.</p>
+        </div>
+        <div class="schedule-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Primary Concern</th><th>Lead Physician</th><th>Typical Starting Therapy</th><th>Suggested Cadence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Chronic stress &amp; nervous fatigue</strong></td><td>Dr. Arun Sharma</td><td>Initial Consult + Hydrotherapy</td><td>Weekly review · 3–4 weeks</td></tr>
+              <tr><td><strong>Spine stiffness &amp; desk posture</strong></td><td>Dr. Priya Nair</td><td>Yoga Chikitsa + Pranayama</td><td>2 sessions weekly</td></tr>
+              <tr><td><strong>Tension headaches &amp; digestion</strong></td><td>Dr. Meera Patel</td><td>Acupuncture + Mineral Clay</td><td>1–2 sessions weekly</td></tr>
+              <tr><td><strong>Bloating, acidity &amp; low energy</strong></td><td>Dr. Kavita Sen</td><td>Clinical Dietetics Consult</td><td>Initial + 14-day follow-up</td></tr>
+              <tr><td><strong>Lower-back strain &amp; recovery</strong></td><td>Dr. Rajesh Verma</td><td>Spine Care + Warm Oil Abhyanga</td><td>2 sessions weekly</td></tr>
+              <tr><td><strong>Irregular sleep &amp; burnout</strong></td><td>Dr. Sunita Rao</td><td>Yoga Nidra + Circadian Plan</td><td>Weekly · evening slot</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NEW: Collaborative Care & Languages -->
+      <section style="margin-block-start:clamp(3rem,6vw,4.5rem);" id="care-collaboration" aria-labelledby="collab-heading">
+        <div class="pv-section-head">
+          <div>
+            <span class="pv-kicker">Patient Support</span>
+            <h2 id="collab-heading">Collaborative care &amp; language comfort</h2>
+          </div>
+        </div>
+        <div class="info-trio">
+          <article class="info-card">
+            <span class="pv-kicker">Coordinated Medicine</span>
+            <h3>Works Alongside Your Doctor</h3>
+            <p>We never ask patients to stop prescribed medication abruptly. Reports and lifestyle plans can be shared with your primary physician.</p>
+          </article>
+          <article class="info-card">
+            <span class="pv-kicker">Multilingual Team</span>
+            <h3>Six Spoken Languages</h3>
+            <p>Consult comfortably in English, Hindi, Kannada, Malayalam, Gujarati, or Bengali across our six resident practitioners.</p>
+          </article>
+          <article class="info-card">
+            <span class="pv-kicker">Between Visits</span>
+            <h3>Direct Portal Follow-Up</h3>
+            <p>Review assigned phases, reschedule slots, and track morning and evening routines inside your Patient Dashboard anytime.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pv-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="pv-brand" href="index.html" style="margin-block-end:0.9rem;">
+            <span class="pv-brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c-4.5 0-7-3-7-7 4 0 7 2.5 7 7Z"/><path d="M12 11c4.5 0 7-3 7-7-4 0-7 2.5-7 7Z"/></svg></span>
+            <span class="pv-brand-text"><strong>Prana Veda</strong><span>Naturopathy &amp; Yoga</span></span>
+          </a>
+          <p style="margin:0;font-size:0.92rem;color:var(--muted);max-inline-size:34ch;">Physician-guided naturopathy and yoga therapy in a quiet garden sanctuary. NABH Accredited · BNYS Certified Physicians.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Home 1 — Natural Path</a></li>
+            <li><a href="home2.html">Home 2 — Reconnect</a></li>
+            <li><a href="therapies.html">Therapies</a></li>
+            <li><a href="physiotherapy.html">Physiotherapy</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Therapies</h3>
+          <ul>
+            <li><a href="therapies.html#consultation">Initial Consultation</a></li>
+            <li><a href="therapies.html#yoga-chikitsa">Yoga Chikitsa</a></li>
+            <li><a href="therapies.html#hydrotherapy">Hydrotherapy</a></li>
+            <li><a href="therapies.html#mud-therapy">Mineral Mud &amp; Clay</a></li>
+            <li><a href="therapies.html#acupuncture">Acupuncture</a></li>
+            <li><a href="therapies.html#nutrition">Nutrition Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Center &amp; Hours</h3>
+          <ul>
+            <li>42 Banyan Grove Road, Indiranagar</li>
+            <li class="tabular">+91 80 4123 8890</li>
+            <li><a href="mailto:care@pranaveda.in">care@pranaveda.in</a></li>
+            <li>Mon – Sat: 6:30 AM – 7:30 PM</li>
+            <li>Sun: 8:00 AM – 1:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Prana Veda Naturopathy &amp; Yoga Therapy Center. Sample demo website.</span>
+        <div class="footer-legal">
+          <a href="#privacy" data-legal="privacy">Privacy notice</a>
+          <a href="#terms" data-legal="terms">Terms of care</a>
+          <a href="#disclaimer" data-legal="disclaimer">Medical disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/store.js?v=2"></script>
+  <script src="js/site.js?v=5" defer></script>
+  <script type="module" src="js/motion.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const data = window.PRANAVEDA_DATA;
+
+      const header = document.getElementById("top-header");
+      const mBtn = document.getElementById("mobile-nav-btn");
+      mBtn.addEventListener("click", () => {
+        const open = header.classList.toggle("nav-open");
+        mBtn.setAttribute("aria-expanded", String(open));
+        mBtn.textContent = open ? "Close" : "Menu";
+      });
+
+      const filtersEl = document.getElementById("doctor-filters");
+      const gridEl = document.getElementById("doctors-directory");
+      const countEl = document.getElementById("doctor-count");
+      const groups = [
+        { id: "all", label: "All physicians" },
+        { id: "naturopathy", label: "Naturopathy & hydro" },
+        { id: "yoga", label: "Yoga & spine" },
+        { id: "acupuncture", label: "Acupuncture & clay" },
+        { id: "lifestyle", label: "Nutrition & sleep" }
+      ];
+      let activeGroup = "all";
+
+      function renderFilters() {
+        filtersEl.innerHTML = groups
+          .map((g) => '<button type="button" class="filter-tab" data-group="' + g.id + '" aria-pressed="' + String(g.id === activeGroup) + '">' + g.label + "</button>")
+          .join("");
+        filtersEl.querySelectorAll(".filter-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeGroup = btn.getAttribute("data-group");
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const items = activeGroup === "all" ? data.doctors : data.doctors.filter((d) => d.focusGroup === activeGroup);
+        countEl.textContent = "Showing " + items.length + " of " + data.doctors.length + " physicians";
+        gridEl.innerHTML = items
+          .map(
+            (d) =>
+              '<article class="doctor-entry" id="' + d.id + '">' +
+              (d.image
+                ? '<img src="' + d.image + '" width="600" height="800" loading="lazy" alt="' + d.alt + '">'
+                : '<div class="doctor-plate" role="img" aria-label="' + d.alt + '"><span>' + (d.initials || "MD") + '</span><small>' + d.credentials + "</small></div>") +
+              '<div class="doctor-info">' +
+              "<h2>" + d.name + "</h2>" +
+              '<span class="doctor-role">' + d.role + "</span>" +
+              '<span class="doctor-creds">' + d.credentials + " · " + d.experienceYears + " yrs practice</span>" +
+              "<p>" + d.bio + "</p>" +
+              '<ul class="doctor-facts">' +
+              "<li><strong>Focus:</strong> " + d.specialty + "</li>" +
+              "<li><strong>Days:</strong> " + d.availability + "</li>" +
+              "<li><strong>Languages:</strong> " + d.languages + "</li>" +
+              "</ul>" +
+              '<div><a class="pv-btn small" href="dashboard.html?doctor=' + d.id + '#book">Book with ' + d.name + "</a></div>" +
+              "</div>" +
+              "</article>"
+          )
+          .join("");
+      }
+
+      renderFilters();
+      renderGrid();
+
+      if (window.location.hash) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: "auto" });
+      }
+    });
+  </script>
+</body>
+</html>
