@@ -130,6 +130,7 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   color: var(--ink);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -152,6 +153,7 @@ body {
   line-height: 1.6;
   background: var(--bg);
   color: var(--ink-body);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 260ms ease, color 260ms ease;
@@ -187,18 +189,31 @@ a {
 }
 
 .skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  padding: 0.75rem 1.25rem;
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   background: var(--accent);
   color: var(--accent-ink);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
   z-index: 999;
 }
 
 .skip-link:focus {
-  left: 1rem;
-  top: 1rem;
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  overflow: visible;
+  clip-path: none;
 }
 
 .wrap {
@@ -3123,8 +3138,7 @@ dialog.pranaveda-dialog::backdrop {
   transition: transform 200ms var(--m-ease);
 }
 
-.pv-dropdown.open .pv-dropdown-trigger svg,
-.pv-dropdown:hover .pv-dropdown-trigger svg {
+.pv-dropdown.open .pv-dropdown-trigger svg {
   transform: rotate(180deg);
 }
 
@@ -3142,11 +3156,20 @@ dialog.pranaveda-dialog::backdrop {
   z-index: 70;
 }
 
-.pv-dropdown.open .pv-dropdown-menu,
-.pv-dropdown:hover .pv-dropdown-menu,
-.pv-dropdown:focus-within .pv-dropdown-menu {
+.pv-dropdown.open .pv-dropdown-menu {
   display: grid;
   gap: 0.2rem;
+}
+
+@media (min-width: 961px) {
+  .pv-dropdown:hover .pv-dropdown-trigger svg {
+    transform: rotate(180deg);
+  }
+  .pv-dropdown:hover .pv-dropdown-menu,
+  .pv-dropdown:focus-within .pv-dropdown-menu {
+    display: grid;
+    gap: 0.2rem;
+  }
 }
 
 .pv-dropdown-menu a {
@@ -3183,13 +3206,25 @@ dialog.pranaveda-dialog::backdrop {
     align-items: flex-start;
     inline-size: 100%;
   }
+  .pv-dropdown-trigger {
+    inline-size: 100%;
+    justify-content: space-between;
+    padding-block: 0.45rem;
+    font-size: 1rem;
+    color: var(--ink);
+  }
   .pv-dropdown-menu {
     position: static;
-    display: grid;
-    margin-block-start: 0.35rem;
+    display: none;
+    margin-block-start: 0.25rem;
     inline-size: 100%;
     box-shadow: none;
     background: var(--surface-soft);
+    border-color: var(--line);
+  }
+  .pv-dropdown.open .pv-dropdown-menu {
+    display: grid;
+    gap: 0.2rem;
   }
 }
 
@@ -4345,56 +4380,111 @@ dialog.pranaveda-dialog::backdrop {
   text-decoration: underline;
 }
 
+/* Desktop header utility cluster (RTL + Theme toggle) */
+.pv-header-utils {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+/* Mobile header: single crisp row with Prana Veda · [RTL] [Theme] [Menu] [KM] */
 @media (max-width: 960px) {
+  .pv-header {
+    min-block-size: 0;
+  }
   .pv-header-inner {
-    gap: 0.55rem;
-    padding: 0.68rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    padding: 0.65rem 0.8rem;
   }
   .pv-header-inner .pv-brand {
+    order: 1;
     margin-inline-end: auto;
-    gap: 0.55rem;
+    gap: 0.45rem;
     min-inline-size: 0;
   }
   .pv-header-inner .pv-brand-mark {
-    inline-size: 34px;
-    block-size: 34px;
+    inline-size: 32px;
+    block-size: 32px;
     flex: none;
   }
   .pv-header-inner .pv-brand-text strong {
-    font-size: 1.32rem;
+    font-size: 1.15rem;
+    white-space: nowrap;
   }
   .pv-header-inner .pv-brand-text span {
-    font-size: 0.56rem;
-    letter-spacing: 0.12em;
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .pv-header-inner .pv-header-utils {
+    order: 2;
+    gap: 0.32rem;
+    flex: none;
+  }
+  .pv-header-inner .pv-header-utils .dir-btn {
+    block-size: 32px;
+    padding: 0 0.42rem;
+    font-size: 0.68rem;
+    border-radius: 7px;
+  }
+  .pv-header-inner .pv-header-utils .icon-btn {
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 7px;
   }
   .pv-header-inner .pv-mobile-toggle {
-    order: 2;
+    order: 3;
     flex: none;
-    padding: 0.38rem 0.68rem;
-    font-size: 0.84rem;
+    block-size: 32px;
+    padding: 0 0.56rem;
+    font-size: 0.78rem;
+    border-radius: 7px;
     white-space: nowrap;
   }
   .pv-header-inner .pv-header-profile {
-    order: 3;
+    order: 4;
     margin-inline-start: 0;
     flex: none;
   }
   .pv-header-inner .care-dock-pill,
   .pv-header-inner .care-dock-avatar,
   .pv-header-inner .care-dock-ring {
-    inline-size: 38px;
-    block-size: 38px;
+    inline-size: 34px;
+    block-size: 34px;
   }
   .pv-header-inner .care-dock-initials {
-    inline-size: 28px;
-    block-size: 28px;
-    font-size: 0.85rem;
+    inline-size: 26px;
+    block-size: 26px;
+    font-size: 0.78rem;
   }
   .pv-header-inner .pv-nav {
-    order: 4;
+    order: 5;
+    gap: 0.15rem;
+    padding-block: 0.65rem 0.4rem;
+  }
+  .pv-header-inner .pv-nav > a {
+    inline-size: 100%;
+    padding-block: 0.48rem;
+    font-size: 0.98rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  }
+  .pv-header-inner .pv-nav > a:last-child {
+    border-bottom: 0;
+  }
+  .pv-header-inner .pv-dropdown {
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    padding-block-end: 0.25rem;
   }
   .pv-header-inner .pv-header-actions {
-    order: 5;
+    order: 6;
+    padding-block: 0.4rem 0.25rem;
+    gap: 0.55rem;
+  }
+  .pv-header-inner .pv-header-actions .pv-btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
   .care-dock-card {
     position: fixed;

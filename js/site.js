@@ -105,6 +105,12 @@
         btn.setAttribute("aria-expanded", String(open));
       });
     });
+    /* Close any open dropdown when clicking outside, and stop click inside dropdown menu from bubbling */
+    document.querySelectorAll(".pv-dropdown").forEach((dd) => {
+      const btn = dd.querySelector(".pv-dropdown-trigger");
+      if (!btn) return;
+      dd.addEventListener("click", (e) => e.stopPropagation());
+    });
     document.addEventListener("click", () => {
       document.querySelectorAll(".pv-dropdown.open").forEach((dd) => {
         dd.classList.remove("open");
@@ -112,6 +118,37 @@
         if (btn) btn.setAttribute("aria-expanded", "false");
       });
     });
+
+    /* Collapse Home dropdown whenever mobile menu closes */
+    const mBtn = document.getElementById("mobile-nav-btn");
+    const header = document.getElementById("top-header");
+    if (mBtn && header) {
+      mBtn.addEventListener("click", () => {
+        if (!header.classList.contains("nav-open")) {
+          header.querySelectorAll(".pv-dropdown.open").forEach((dd) => {
+            dd.classList.remove("open");
+            const b = dd.querySelector(".pv-dropdown-trigger");
+            if (b) b.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    }
+  }
+
+  function initHeaderUtils() {
+    const headerInner = document.querySelector(".pv-header-inner");
+    const actions = headerInner && headerInner.querySelector(".pv-header-actions");
+    if (!headerInner || !actions || headerInner.querySelector(".pv-header-utils")) return;
+
+    const dirBtn = actions.querySelector("[data-dir-toggle]");
+    const themeBtn = actions.querySelector("[data-theme-toggle]");
+    if (!dirBtn && !themeBtn) return;
+
+    const utils = document.createElement("div");
+    utils.className = "pv-header-utils";
+    if (dirBtn) utils.appendChild(dirBtn);
+    if (themeBtn) utils.appendChild(themeBtn);
+    headerInner.insertBefore(utils, actions);
   }
 
   function initScrollProgress() {
@@ -260,6 +297,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
+    initHeaderUtils();
     initLegalDialog();
     updatePortalLinks();
     initDropdowns();
