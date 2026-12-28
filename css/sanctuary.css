@@ -4380,6 +4380,27 @@ dialog.pranaveda-dialog::backdrop {
   text-decoration: underline;
 }
 
+/* Suppress color/background transitions until after first paint to eliminate page-switch flicker */
+html:not(.theme-ready) body,
+html:not(.theme-ready) .pv-header,
+html:not(.theme-ready) .pv-header * {
+  transition: none !important;
+}
+
+/* Hide header Login button & reserve KM avatar slot on Frame 1 when signed in (zero header jump) */
+html[data-signed-in="true"] .pv-header-actions a[href="login.html"] {
+  display: none !important;
+}
+
+html[data-signed-in="true"] .pv-header-inner:not(:has(#care-dock))::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  inline-size: 42px;
+  block-size: 42px;
+  margin-inline-start: -0.35rem;
+}
+
 /* Desktop header utility cluster (RTL + Theme toggle) */
 .pv-header-utils {
   display: inline-flex;
@@ -4460,6 +4481,12 @@ dialog.pranaveda-dialog::backdrop {
     order: 4;
     margin-inline-start: 0;
     flex: none;
+  }
+  html[data-signed-in="true"] .pv-header-inner:not(:has(#care-dock))::after {
+    order: 4;
+    inline-size: 34px;
+    block-size: 34px;
+    margin-inline-start: 0;
   }
   .pv-header-inner .care-dock-pill,
   .pv-header-inner .care-dock-avatar,

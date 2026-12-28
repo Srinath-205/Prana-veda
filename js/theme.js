@@ -38,16 +38,30 @@
 
   let savedTheme = "dark";
   let savedDir = "ltr";
+  let savedSignedIn = false;
   try {
     savedTheme = localStorage.getItem(THEME_KEY) || "dark";
     savedDir = localStorage.getItem(DIR_KEY) || "ltr";
+    const portalRaw = localStorage.getItem("pranaveda_portal_state_v1");
+    if (portalRaw) {
+      const portalParsed = JSON.parse(portalRaw);
+      savedSignedIn = Boolean(portalParsed && portalParsed.session && portalParsed.session.signedIn);
+    }
   } catch {}
   root.setAttribute("data-theme", savedTheme === "light" ? "light" : "dark");
   root.setAttribute("dir", savedDir === "rtl" ? "rtl" : "ltr");
+  root.setAttribute("data-signed-in", savedSignedIn ? "true" : "false");
 
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme(root.getAttribute("data-theme"));
     applyDir(root.getAttribute("dir"));
+
+    /* Enable smooth color transitions only after initial paint to stop navigation flicker */
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.add("theme-ready");
+      });
+    });
 
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {

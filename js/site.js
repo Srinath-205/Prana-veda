@@ -89,6 +89,9 @@
       }
     });
 
+    /* Keep root attribute synced for flicker-free header visibility */
+    document.documentElement.setAttribute("data-signed-in", signedIn ? "true" : "false");
+
     /* Hide header Login button once signed in; restore when signed out */
     document.querySelectorAll('.pv-header-actions a[href="login.html"]').forEach((btn) => {
       btn.hidden = signedIn;
@@ -290,6 +293,7 @@
     });
     signOutBtn.addEventListener("click", () => {
       store.signOut();
+      document.documentElement.setAttribute("data-signed-in", "false");
       dock.remove();
       updatePortalLinks();
     });
