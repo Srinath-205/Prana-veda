@@ -4384,8 +4384,21 @@ dialog.pranaveda-dialog::backdrop {
 .pv-header-utils {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   flex: none;
+}
+
+@media (min-width: 961px) {
+  .pv-header-inner .pv-nav {
+    margin-inline-start: auto;
+  }
+  .pv-header-inner .pv-header-utils {
+    margin-inline-start: auto;
+    margin-inline-end: -0.7rem;
+  }
+  .pv-header-inner .pv-header-profile {
+    margin-inline-start: -0.35rem;
+  }
 }
 
 /* Mobile header: single crisp row with Prana Veda · [RTL] [Theme] [Menu] [KM] */
