@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font.css">
   <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/sanctuary.css?v=26">
-  <script src="js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="css/sanctuary.css?v=29">
+  <script src="js/theme.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -348,7 +348,7 @@
         .map(
           (d) =>
             '<article class="doctor-entry">' +
-            '<img src="' + d.image + '" width="600" height="800" loading="lazy" alt="' + d.alt + '">' +
+            '<div class="doctor-entry-media"><img src="' + d.image + '" width="600" height="800" loading="lazy" alt="' + d.alt + '"></div>' +
             '<div class="doctor-info"><h2>' + d.name + '</h2><span class="doctor-role">' + d.role + '</span><span class="doctor-creds">' + d.credentials + " · " + d.experienceYears + ' yrs</span><p>' + d.bio + '</p><ul class="doctor-facts"><li><strong>Days:</strong> ' + d.availability + '</li></ul><div><a class="pv-btn small" href="dashboard.html?doctor=' + d.id + '#book">Consult →</a></div></div></article>'
         )
         .join("");

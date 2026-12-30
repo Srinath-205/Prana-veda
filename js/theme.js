@@ -17,8 +17,14 @@
       btn.setAttribute("data-mode", valid);
       const sun = btn.querySelector(".icon-sun");
       const moon = btn.querySelector(".icon-moon");
-      if (sun) sun.hidden = valid === "light";
-      if (moon) moon.hidden = valid === "dark";
+      if (sun) {
+        if (valid === "light") sun.setAttribute("hidden", "");
+        else sun.removeAttribute("hidden");
+      }
+      if (moon) {
+        if (valid === "dark") moon.setAttribute("hidden", "");
+        else moon.removeAttribute("hidden");
+      }
     });
   }
 

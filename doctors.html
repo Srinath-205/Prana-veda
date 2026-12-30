@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font.css">
   <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/sanctuary.css?v=26">
-  <script src="js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="css/sanctuary.css?v=29">
+  <script src="js/theme.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -332,9 +332,11 @@
           .map(
             (d) =>
               '<article class="doctor-entry" id="' + d.id + '">' +
+              '<div class="doctor-entry-media">' +
               (d.image
                 ? '<img src="' + d.image + '" width="600" height="800" loading="lazy" alt="' + d.alt + '">'
                 : '<div class="doctor-plate" role="img" aria-label="' + d.alt + '"><span>' + (d.initials || "MD") + '</span><small>' + d.credentials + "</small></div>") +
+              "</div>" +
               '<div class="doctor-info">' +
               "<h2>" + d.name + "</h2>" +
               '<span class="doctor-role">' + d.role + "</span>" +

@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font.css">
   <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/sanctuary.css?v=26">
-  <script src="js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="css/sanctuary.css?v=29">
+  <script src="js/theme.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -348,7 +348,10 @@
           (d) =>
             '<article class="doc-card">' +
             '<div class="doc-card-img"><img src="' + d.image + '" width="600" height="700" loading="lazy" alt="' + d.alt + '"></div>' +
-            '<div class="doc-card-body"><h3>' + d.name + '</h3><span class="doc-creds">' + d.credentials + " · " + d.experienceYears + ' yrs</span><p>' + d.specialty + '</p><div class="doc-card-foot"><span class="avail-dot">' + d.availability + '</span><a class="pv-link" style="font-size:0.86rem;" href="dashboard.html?doctor=' + d.id + '#book">Book →</a></div></div></article>'
+            '<div class="doc-card-body">' +
+            '<div class="doc-card-head"><h3>' + d.name + '</h3><span class="doc-creds">' + d.credentials + " · " + d.experienceYears + ' yrs</span></div>' +
+            '<div class="doc-card-extra"><span class="doc-card-role">' + d.role + '</span><p>' + d.specialty + '</p><span class="doc-card-langs"><strong>Languages:</strong> ' + d.languages + '</span></div>' +
+            '<div class="doc-card-foot"><span class="avail-dot">' + d.availability + '</span><a class="pv-link" style="font-size:0.86rem;" href="dashboard.html?doctor=' + d.id + '#book">Book →</a></div></div></article>'
         )
         .join("");
     });
