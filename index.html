@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font.css">
   <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/sanctuary.css?v=29">
+  <link rel="stylesheet" href="css/sanctuary.css?v=36">
   <script src="js/theme.js?v=4"></script>
 </head>
 <body>
@@ -248,7 +248,7 @@
         </div>
 
         <div class="ledger-list m-rows" id="home-therapy-ledger">
-          <!-- Populated from js/data.js?v=2 -->
+          <!-- Populated from js/data.js?v=3 -->
         </div>
 
         <div style="margin-block-start:1.75rem;display:flex;justify-content:flex-end;">
@@ -271,168 +271,148 @@
         </div>
 
         <div class="docs-grid-home" data-reveal="stagger" id="home-doctors-grid">
-          <!-- Populated with top 3 portraits from js/data.js?v=2 -->
+          <!-- Populated with top 3 portraits from js/data.js?v=3 -->
         </div>
       </div>
     </section>
 
-    <!-- 5. SANCTUARY GALLERY + INLINE PATIENT PORTAL SPLIT -->
-    <section class="pv-section" id="portal" aria-labelledby="portal-heading">
-      <div class="wrap">
-        <div class="split-portal">
-          <div data-reveal="up">
-            <span class="pv-kicker">Sanctuary &amp; Visit</span>
-            <h2 id="portal-heading" class="display-font" style="font-size:clamp(2.1rem,3.6vw,3.1rem);margin:0.45rem 0 0.85rem;">Calm, unhurried care designed for real daily life.</h2>
-            <p style="margin:0;color:var(--muted);max-inline-size:48ch;">60-minute physician intake and a written care plan tailored to your daily routine.</p>
-
-            <div class="sanctuary-stats">
-              <div>
-                <strong>6</strong>
-                <span>BNYS physicians</span>
-              </div>
-              <div>
-                <strong>12</strong>
-                <span>Natural modalities</span>
-              </div>
-              <div>
-                <strong>7 days</strong>
-                <span>Weekly opening</span>
-              </div>
-            </div>
-
-            <div class="sanctuary-strip">
-              <figure class="sanctuary-thumb">
-                <img src="assets/sanctuary-garden.jpg" width="1400" height="933" loading="lazy" alt="Botanical courtyard garden with limestone path and stone water basin">
-                <figcaption>Garden Courtyard</figcaption>
-              </figure>
-              <figure class="sanctuary-thumb">
-                <img src="assets/therapy-acupuncture.jpg" width="1400" height="933" loading="lazy" alt="Peaceful linen treatment room with soft garden shadows">
-                <figcaption>Treatment Suite</figcaption>
-              </figure>
-              <figure class="sanctuary-thumb">
-                <img src="assets/therapy-nutrition.jpg" width="1400" height="933" loading="lazy" alt="Whole-food steamed greens, barley broth, and herbal tea">
-                <figcaption>Sattvic Kitchen</figcaption>
-              </figure>
-            </div>
-
-            <p style="margin:1.25rem 0 0;font-size:0.9rem;color:var(--muted);">
-              <strong style="color:var(--ink);">42 Banyan Grove Road, Indiranagar, Bengaluru 560038</strong> · Mon–Sat 6:30 AM – 7:30 PM · Sun 8:00 AM – 1:00 PM · <a href="tel:+918041238890" class="tabular" style="color:var(--accent);">+91 80 4123 8890</a> · <a href="contact.html" style="color:var(--ink);">View map →</a>
-            </p>
-          </div>
-
-          <aside class="portal-card" data-reveal="up" aria-label="Patient portal sign in">
-            <div>
-              <span class="pv-kicker">Online Access</span>
-              <h3>Patient Portal</h3>
-            </div>
-            <p>Book sessions, check daily tasks, and view INR receipts in the demo portal.</p>
-
-            <form id="home-portal-form" class="field-grid" novalidate>
-              <div class="field">
-                <label for="hp-email">Email or Patient ID</label>
-                <input id="hp-email" type="text" placeholder="kavya.menon@example.com" autocomplete="username">
-              </div>
-              <div class="field">
-                <label for="hp-pass">Password</label>
-                <input id="hp-pass" type="password" placeholder="Enter password" autocomplete="current-password">
-              </div>
-              <div id="hp-err" class="notice error" hidden role="alert"></div>
-              <button type="submit" class="pv-btn">Sign In to Dashboard</button>
-            </form>
-
-            <button type="button" class="pv-btn outline" id="home-demo-btn">Launch Working Demo Dashboard →</button>
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.84rem;color:var(--muted);">
-              <span>Demo: <strong style="color:var(--ink);">Kavya Menon</strong> (PV-8841)</span>
-              <a href="login.html" style="color:var(--accent);text-decoration:none;">New patient? →</a>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5b. GUIDED WELLNESS PROGRAMS (Fresh section) -->
-    <section class="pv-section band-olive" id="programs" aria-labelledby="programs-heading">
+    <!-- 5. GUIDED WELLNESS PROGRAMS (Asymmetric Bento Photo Mosaic — Unique Photos) -->
+    <section class="pv-section" id="programs" aria-labelledby="programs-heading">
       <div class="wrap">
         <div class="pv-section-head">
           <div>
             <span class="pv-kicker">Structured Programs</span>
             <h2 id="programs-heading" data-reveal="heading">Multi-day plans with physician follow-up.</h2>
           </div>
-          <p data-reveal="up">Structured multi-day schedules paired with physician check-ins.</p>
+          <p data-reveal="up">Structured multi-day schedules synced with your Patient Dashboard.</p>
         </div>
 
-        <div class="tier-grid" data-reveal="stagger">
-          <article class="tier-card">
-            <div class="tier-card-media"><img src="assets/therapy-abhyanga.jpg" width="1400" height="933" loading="lazy" alt="Warm infused herbal oil bottles and linen towel for Abhyanga therapy"></div>
-            <span class="pv-kicker">7 Days · Stress &amp; Sleep</span>
-            <h3>Sleep &amp; Calm Reset</h3>
-            <div class="tier-price">₹6,800 <small>/ full plan</small></div>
-            <ul class="tier-list">
-              <li>60-min physician consultation</li>
-              <li>2 warm oil Abhyanga sessions</li>
-              <li>3 Yoga Nidra &amp; breath classes</li>
-            </ul>
-            <a class="pv-btn outline small" href="dashboard.html#book">Select 7-Day Plan</a>
-          </article>
-
-          <article class="tier-card featured">
-            <div class="tier-card-media"><img src="assets/therapy-hydrotherapy.jpg" width="1400" height="933" loading="lazy" alt="Stone hydrotherapy suite filled with warm clear mineral water"></div>
+        <div class="bento-programs" data-reveal="up">
+          <article class="bento-main">
+            <img src="assets/therapy-acupuncture.jpg" width="1400" height="933" loading="lazy" alt="Sunlit linen therapy suite prepared for multi-day spine and recovery care">
             <span class="pv-kicker">14 Days · Most Popular</span>
             <h3>Spine &amp; Mobility Reset</h3>
             <div class="tier-price">₹12,500 <small>/ full plan</small></div>
-            <ul class="tier-list">
-              <li>Posture &amp; mobility screening</li>
-              <li>4 spinal hydrotherapy baths</li>
-              <li>4 one-on-one Yoga Chikitsa sessions</li>
-            </ul>
-            <a class="pv-btn small" href="dashboard.html#book">Start 14-Day Plan</a>
+            <p>Posture screen, 4 spinal baths &amp; 4 Yoga Chikitsa sessions.</p>
+            <div style="margin-block-start:0.5rem;">
+              <a class="pv-btn small" href="dashboard.html#book">Start 14-Day Plan</a>
+            </div>
           </article>
 
-          <article class="tier-card">
-            <div class="tier-card-media"><img src="assets/therapy-nutrition.jpg" width="1400" height="933" loading="lazy" alt="Fresh steamed seasonal greens and herbal broth"></div>
-            <span class="pv-kicker">21 Days · Deep Recovery</span>
-            <h3>Metabolic Detox Plan</h3>
-            <div class="tier-price">₹18,900 <small>/ full plan</small></div>
-            <ul class="tier-list">
-              <li>Weekly physician check-ins</li>
-              <li>Mineral mud &amp; hydro cycle</li>
-              <li>Sattvic kitchen meal guide</li>
-            </ul>
-            <a class="pv-btn outline small" href="dashboard.html#book">Select 21-Day Plan</a>
-          </article>
-        </div>
-      </div>
-    </section>
+          <div class="bento-side">
+            <article class="bento-row">
+              <img src="assets/hero-herbal-still.jpg" width="1400" height="933" loading="lazy" alt="Herbal infusion bowl and cotton compress in warm natural light">
+              <div class="bento-row-body">
+                <span class="pv-kicker">7 Days · Sleep</span>
+                <h3>Sleep &amp; Calm Reset</h3>
+                <div class="tier-price" style="font-size:1.4rem;">₹6,800</div>
+                <p>Consult, 2 Abhyanga &amp; 3 Yoga Nidra classes.</p>
+                <a class="pv-link" href="dashboard.html#book" style="font-size:0.86rem;align-self:start;">Select →</a>
+              </div>
+            </article>
 
-    <!-- 5c. PATIENT OUTCOMES & VOICES (Fresh section) -->
-    <section class="pv-section" id="stories" aria-labelledby="stories-heading">
-      <div class="wrap">
-        <div class="pv-section-head">
-          <div>
-            <span class="pv-kicker">Patient Notes</span>
-            <h2 id="stories-heading" data-reveal="heading">Calm progress, told plainly.</h2>
+            <article class="bento-row">
+              <img src="assets/therapy-nutrition.jpg" width="1400" height="933" loading="lazy" alt="Fresh steamed seasonal greens and herbal broth">
+              <div class="bento-row-body">
+                <span class="pv-kicker">21 Days · Recovery</span>
+                <h3>Metabolic Detox Plan</h3>
+                <div class="tier-price" style="font-size:1.4rem;">₹18,900</div>
+                <p>Weekly reviews, mud cycle &amp; meal guide.</p>
+                <a class="pv-link" href="dashboard.html#book" style="font-size:0.86rem;align-self:start;">Select →</a>
+              </div>
+            </article>
           </div>
-          <p data-reveal="up">Reflections shared by Indiranagar center patients after completing structured 14- and 21-day therapy plans.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GOOGLE-STYLE PATIENT REVIEWS (with profile icons) -->
+    <section class="pv-section band-olive" id="reviews" aria-labelledby="reviews-heading">
+      <div class="wrap">
+        <div class="pv-section-head is-center">
+          <div>
+            <span class="pv-kicker">Patient Reviews</span>
+            <h2 id="reviews-heading" data-reveal="heading">Trusted by Indiranagar patients.</h2>
+          </div>
+          <div class="reviews-summary" aria-label="4.9 out of 5 stars from 128 reviews">
+            <span class="review-g-badge" aria-hidden="true">G</span>
+            <strong>4.9</strong>
+            <span class="review-stars" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </span>
+            <span>128 verified reviews</span>
+          </div>
         </div>
 
-        <div class="tier-grid" data-reveal="stagger">
-          <article class="quote-card">
-            <blockquote>“Four weeks of spine work and warm compresses ended my desk neck pain.”</blockquote>
-            <div class="quote-author"><strong>Roshni Deshmukh</strong><span>Spine Reset · Indiranagar</span></div>
+        <div class="reviews-grid" data-reveal="stagger">
+          <article class="review-card">
+            <div class="review-head">
+              <div class="review-avatar tone-sage" role="img" aria-label="Roshni Deshmukh profile icon">RD</div>
+              <div class="review-author">
+                <strong>Roshni Deshmukh</strong>
+                <span>Verified Patient · Indiranagar</span>
+              </div>
+              <span class="review-time">2 wks ago</span>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p>“Four weeks of spine work and warm herbal compresses ended my desk neck pain. Super calm rooms.”</p>
+            <span class="review-tag">14-Day Spine Reset</span>
           </article>
-          <article class="quote-card">
-            <blockquote>“Simple home meals fixed my afternoon energy without strict fasting.”</blockquote>
-            <div class="quote-author"><strong>Mahesh Kulkarni</strong><span>Nutrition Plan · Koramangala</span></div>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="review-avatar tone-gold" role="img" aria-label="Mahesh Kulkarni profile icon">MK</div>
+              <div class="review-author">
+                <strong>Mahesh Kulkarni</strong>
+                <span>Verified Patient · Koramangala</span>
+              </div>
+              <span class="review-time">1 mo ago</span>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p>“Simple home-cooked meals fixed my afternoon energy — zero strict fasting or unnecessary supplements.”</p>
+            <span class="review-tag">Nutrition Consultation</span>
           </article>
-          <article class="quote-card">
-            <blockquote>“Evening breath pacing helped me sleep cleanly through the night.”</blockquote>
-            <div class="quote-author"><strong>Divya Krishnan</strong><span>Sleep Reset · Jayanagar</span></div>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="review-avatar tone-clay" role="img" aria-label="Divya Krishnan profile icon">DK</div>
+              <div class="review-author">
+                <strong>Divya Krishnan</strong>
+                <span>Verified Patient · Jayanagar</span>
+              </div>
+              <span class="review-time">3 wks ago</span>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p>“Evening breath pacing and warm oil sessions helped me sleep through the night again.”</p>
+            <span class="review-tag">Sleep &amp; Calm Reset</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. CLOSING CTA CARD -->
+    <!-- 7. CLOSING PHOTO BANNER -->
     <section class="pv-section band-clay" id="visit" aria-labelledby="cta-heading">
       <div class="wrap">
         <div class="cta-box has-photo" data-reveal="up">
@@ -558,7 +538,7 @@
     </svg>
   </button>
 
-  <script src="js/data.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
   <script src="js/store.js?v=2"></script>
   <script src="js/site.js?v=7" defer></script>
   <script type="module" src="js/motion.js"></script>
@@ -697,26 +677,7 @@
         )
         .join("");
 
-      /* Inline Patient Portal Login */
-      const hpForm = document.getElementById("home-portal-form");
-      const hpErr = document.getElementById("hp-err");
-      hpForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        hpErr.hidden = true;
-        const email = document.getElementById("hp-email").value.trim();
-        const pass = document.getElementById("hp-pass").value;
-        if (!email || pass.length < 4) {
-          hpErr.hidden = false;
-          hpErr.textContent = "Enter your email/ID and password, or click Launch Working Demo Dashboard below.";
-          return;
-        }
-        store.signInEmail(email);
-        window.location.href = "dashboard.html";
-      });
-      document.getElementById("home-demo-btn").addEventListener("click", () => {
-        store.signInDemo();
-        window.location.href = "dashboard.html";
-      });
+      /* Clean — inline portal moved to dedicated login.html */
     });
   </script>
 </body>

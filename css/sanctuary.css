@@ -720,6 +720,17 @@ html[data-theme="light"] [data-theme-toggle] .icon-moon {
   margin-block-end: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
+.pv-section-head.is-center {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.pv-section-head.is-center p {
+  max-inline-size: 52ch;
+}
+
 .pv-section-head h2 {
   margin: 0.45rem 0 0;
   font-family: var(--font-display);
@@ -855,6 +866,56 @@ html[data-theme="light"] [data-theme-toggle] .icon-moon {
 .stack-card-facts strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+.stack-card.text-only {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
+  min-block-size: min(46svh, 360px);
+  align-items: center;
+}
+
+.stack-numeral {
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 11vw, 9.5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--accent);
+  opacity: 0.28;
+  text-align: end;
+  user-select: none;
+  padding-inline-end: 0.5rem;
+}
+
+.ledger-row.no-thumb {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.bento-main.no-photo::before {
+  background: radial-gradient(circle at 85% 15%, rgba(224, 179, 119, 0.2), transparent 58%);
+}
+
+.bento-row.no-photo {
+  grid-template-columns: 1fr;
+}
+
+.bento-row.no-photo .bento-row-body {
+  padding: 1.65rem 1.75rem;
+  gap: 0.5rem;
+}
+
+@media (max-width: 920px) {
+  .stack-card.text-only {
+    grid-template-columns: 1fr;
+  }
+  .stack-numeral {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .ledger-row.no-thumb {
+    grid-template-columns: 1fr;
+  }
 }
 
 .stack-card-media {
@@ -1982,20 +2043,6 @@ dialog.pranaveda-dialog::backdrop {
   flex-direction: column;
   scroll-margin-top: calc(var(--nav) + 1.25rem);
   transition: border-color 220ms var(--m-ease), transform 240ms var(--m-ease), box-shadow 220ms ease;
-}
-
-.therapy-card.is-primary {
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(215, 168, 110, 0.16);
-}
-
-.therapy-card.is-paired {
-  opacity: 0.62;
-  background: var(--surface-soft);
-}
-
-.therapy-card.is-paired:hover {
-  opacity: 1;
 }
 
 .therapy-card:hover {
@@ -3872,7 +3919,710 @@ dialog.pranaveda-dialog::backdrop {
   display: grid;
   gap: 0.5rem;
   align-content: start;
+  overflow: hidden;
   transition: border-color 220ms ease, transform 240ms ease;
+}
+
+.cond-card-media {
+  margin: -1.5rem -1.5rem 0.35rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.cond-card-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--m-out-ease);
+}
+
+.cond-card:hover .cond-card-media img {
+  transform: scale(1.05);
+}
+
+.trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.trust-pill::before {
+  content: "";
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.visual-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-block-end: 1.75rem;
+}
+
+.visual-strip figure {
+  margin: 0;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  block-size: clamp(230px, 28vw, 340px);
+  background: var(--surface-soft);
+}
+
+.visual-strip img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 550ms var(--m-out-ease);
+}
+
+.visual-strip figure:hover img {
+  transform: scale(1.04);
+}
+
+.visual-strip figcaption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 1.75rem 1rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f6f4ee;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 20, 16, 0.78) 100%);
+}
+
+@media (max-width: 720px) {
+  .visual-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+ * DISTINCT EDITORIAL LAYOUT VARIETY SYSTEM (?v=33)
+ * Breaks card-grid repetition across all 6 pages with
+ * overlay mosaics, ruled ledgers, bento splits, timelines,
+ * spotlight quotes, contrast bands & edge-to-edge strips.
+ * ========================================================= */
+
+/* 1. Home 1 — Asymmetric Bento Programs (1 tall featured + 2 stacked horizontal cards) */
+.bento-programs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.bento-main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--accent);
+  min-block-size: 460px;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  background: #14221b;
+  color: #f6f4ee;
+}
+
+.bento-main > img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 600ms var(--m-out-ease);
+}
+
+.bento-main:hover > img {
+  transform: scale(1.04);
+}
+
+.bento-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(14, 24, 19, 0.14) 0%, rgba(14, 24, 19, 0.86) 72%);
+}
+
+.bento-main .pv-kicker { color: #e0b377; }
+.bento-main h3 { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 500; color: #f6f4ee; }
+.bento-main .tier-price { color: #f6f4ee; }
+.bento-main .tier-price small { color: rgba(246, 244, 238, 0.78); }
+.bento-main p { margin: 0; font-size: 0.94rem; color: rgba(246, 244, 238, 0.86); max-inline-size: 38ch; }
+
+.bento-side {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.bento-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  transition: border-color 220ms ease;
+}
+
+.bento-row:hover { border-color: var(--accent); }
+.bento-row img { inline-size: 100%; block-size: 100%; object-fit: cover; min-block-size: 190px; }
+.bento-row-body { padding: 1.35rem; display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; }
+.bento-row-body h3 { margin: 0; font-family: var(--font-display); font-size: 1.55rem; font-weight: 500; color: var(--ink); }
+.bento-row-body p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+/* 2. Home 1 — Centered Editorial Spotlight Quote + 2 Mini Notes */
+.quote-spotlight {
+  text-align: center;
+  max-inline-size: 760px;
+  margin-inline: auto;
+  padding-block: 0.5rem 2.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.quote-spotlight blockquote {
+  margin: 0.75rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.quote-mini-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  max-inline-size: 920px;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+
+.quote-mini-row blockquote {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+  color: var(--ink-body);
+  font-style: italic;
+}
+
+.quote-mini-row span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* 3. Therapies — Full-Bleed Overlay Photo Tiles (zero white card boxes) */
+.overlay-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.overlay-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4 / 3.4;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  color: #f6f4ee;
+  background: #14221b;
+  border: 1px solid var(--line);
+}
+
+.overlay-tile img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 550ms var(--m-out-ease);
+}
+
+.overlay-tile:hover img { transform: scale(1.06); }
+
+.overlay-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 22%, rgba(12, 20, 16, 0.84) 100%);
+}
+
+.overlay-tile .pv-kicker { color: #e0b377; }
+.overlay-tile h3 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; color: #f6f4ee; }
+.overlay-tile p { margin: 0; font-size: 0.86rem; color: rgba(246, 244, 238, 0.86); }
+
+/* 4. Therapies — Ruled Typographic Pricing Ledger (no boxes) */
+.pricing-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.pricing-col {
+  padding: 2rem 1.75rem;
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.pricing-col + .pricing-col {
+  border-inline-start: 1px solid var(--line);
+}
+
+.pricing-col strong {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.pricing-col span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* 5. Split Photo + Soft Panel CTA (Therapies bottom) */
+.split-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.split-cta-media { min-block-size: 300px; overflow: hidden; }
+.split-cta-media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.split-cta-body {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+.split-cta-body h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 500; color: var(--ink); }
+.split-cta-body p { margin: 0; color: var(--muted); max-inline-size: 36ch; }
+
+/* 6. Home 2 — Horizontal Timeline Track */
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  position: relative;
+  padding-block-start: 1.5rem;
+}
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 10%;
+  inset-block-start: 0.42rem;
+  block-size: 1px;
+  background: var(--accent);
+  opacity: 0.45;
+}
+
+.timeline-node {
+  position: relative;
+  text-align: center;
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+}
+
+.timeline-node::before {
+  content: "";
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  position: absolute;
+  inset-block-start: -1.42rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-node .rhythm-time { margin: 0; }
+.timeline-node h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: var(--ink); }
+.timeline-node small { font-size: 0.8rem; color: var(--muted); }
+
+/* 7. Home 2 — Class Split (Photo + Ruled List) */
+.split-list {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+.split-list-media {
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.1;
+  border: 1px solid var(--line);
+}
+
+.split-list-media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.ruled-rows {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ruled-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ruled-row strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--ink); }
+.ruled-row span { font-size: 0.88rem; color: var(--muted); }
+
+/* 8. Home 2 — Minimal Hairline Closing Callout */
+.minimal-cta {
+  text-align: center;
+  padding-block: 1rem;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.minimal-cta::before {
+  content: "";
+  inline-size: 54px;
+  block-size: 2px;
+  background: var(--accent);
+}
+
+.minimal-cta h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 500; color: var(--ink); }
+.minimal-cta p { margin: 0; color: var(--muted); max-inline-size: 46ch; }
+
+/* 9. Physiotherapy — Dark Contrast Strip inside Light or Dark Mode */
+.contrast-band {
+  background: #14221b;
+  color: #f3f1eb;
+}
+
+.contrast-band .pv-kicker { color: #e0b377; }
+.contrast-band h2, .contrast-band h3 { color: #f6f4ee; }
+.contrast-band p { color: rgba(243, 241, 235, 0.78); }
+.contrast-band .prep-item { border-top-color: rgba(224, 179, 119, 0.35); }
+
+/* 10. Doctors — Photo + Vertical Stepper Split */
+.step-stack {
+  display: grid;
+  gap: 1rem;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 1.35rem;
+}
+
+.step-stack-item h3 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--ink); }
+.step-stack-item p { margin: 0.15rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* 11. Doctors — Edge-to-Edge Full-Bleed Photo Strip */
+.fullbleed-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-block-size: 320px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4rem var(--side);
+  background: #14221b;
+  color: #f6f4ee;
+}
+
+.fullbleed-strip > img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  z-index: -2;
+}
+
+.fullbleed-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(12, 22, 17, 0.56);
+}
+
+.fullbleed-strip .inner { display: grid; gap: 0.9rem; justify-items: center; max-inline-size: 620px; }
+.fullbleed-strip .pv-kicker { color: #e0b377; }
+.fullbleed-strip h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 500; color: #f6f4ee; }
+.fullbleed-strip p { margin: 0; color: rgba(246, 244, 238, 0.88); }
+
+/* 12. Contact — Ruled Horizontal Fact Bar (zero card boxes) */
+.fact-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.fact-bar-item {
+  padding: 1.5rem 1.75rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.fact-bar-item + .fact-bar-item {
+  border-inline-start: 1px solid var(--line);
+}
+
+.fact-bar-item h2 { margin: 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; color: var(--ink); }
+.fact-bar-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Responsive collapse for all new layouts */
+@media (max-width: 960px) {
+  .bento-programs,
+  .split-cta,
+  .split-list,
+  .overlay-tiles,
+  .pricing-ledger,
+  .fact-bar {
+    grid-template-columns: 1fr;
+  }
+  .pricing-col + .pricing-col,
+  .fact-bar-item + .fact-bar-item {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+  .timeline-track {
+    grid-template-columns: 1fr;
+    padding-block-start: 0;
+    padding-inline-start: 1.5rem;
+  }
+  .timeline-track::before {
+    inset-inline: 0.35rem auto;
+    inset-block: 0.4rem;
+    inline-size: 1px;
+    block-size: auto;
+  }
+  .timeline-node {
+    text-align: start;
+    justify-items: start;
+  }
+  .timeline-node::before {
+    inset-block-start: 0.35rem;
+    inset-inline-start: -1.42rem;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-row,
+  .quote-mini-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+ * GOOGLE-STYLE PATIENT REVIEWS WITH PROFILE AVATAR ICONS (?v=35)
+ * ========================================================= */
+.reviews-summary {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-block-start: 0.35rem;
+}
+
+.reviews-summary strong {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.reviews-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: border-color 220ms ease, transform 240ms ease;
+}
+
+.review-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.review-avatar {
+  position: relative;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #f6f4ee;
+  letter-spacing: 0.03em;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.review-avatar.tone-sage { background: #385c48; }
+.review-avatar.tone-gold { background: #9b6e3a; }
+.review-avatar.tone-clay { background: #8c5539; }
+.review-avatar.tone-pine { background: #21372c; }
+
+.review-avatar svg {
+  inline-size: 21px;
+  block-size: 21px;
+  stroke: #f6f4ee;
+}
+
+.review-author {
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.05rem;
+  flex: 1;
+}
+
+.review-author strong {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.review-author span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.review-time {
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.review-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.review-tag {
+  margin-block-start: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.review-g-badge {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex: none;
+}
+
+@media (max-width: 960px) {
+  .reviews-grid,
+  .reviews-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .reviews-grid,
+  .reviews-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cond-card:hover {

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font.css">
   <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/sanctuary.css?v=29">
+  <link rel="stylesheet" href="css/sanctuary.css?v=36">
   <script src="js/theme.js?v=4"></script>
 </head>
 <body>
@@ -78,25 +78,23 @@
     <!-- 3 Direct Sanctuary Cards -->
     <section class="pv-section band-olive" id="c-info" aria-label="Sanctuary details">
       <div class="wrap">
-        <div class="info-trio" data-reveal="stagger">
-          <article class="info-card">
+        <div class="fact-bar" data-reveal="up">
+          <div class="fact-bar-item">
             <span class="pv-kicker">01 · Address</span>
             <h2>Indiranagar Center</h2>
-            <p>42 Banyan Grove Road, off 12th Main, Indiranagar, Bengaluru, Karnataka 560038.</p>
-            <p style="font-size:0.82rem;color:var(--sage);">Reg: KA-AYUSH-2016-0842</p>
-          </article>
-          <article class="info-card">
+            <p>42 Banyan Grove Rd, Bengaluru 560038</p>
+          </div>
+          <div class="fact-bar-item">
             <span class="pv-kicker">02 · Hours</span>
             <h2>Visiting Schedule</h2>
-            <p>Mon – Sat: 6:30 AM – 7:30 PM<br>Sunday: 8:00 AM – 1:00 PM</p>
-            <p style="font-size:0.82rem;color:var(--status-ok);" id="live-open-status">Morning Yoga opens at 6:30 AM</p>
-          </article>
-          <article class="info-card">
-            <span class="pv-kicker">03 · Direct Desk</span>
+            <p>Mon–Sat 6:30 AM – 7:30 PM · Sun 8 AM – 1 PM</p>
+            <p style="font-size:0.8rem;color:var(--status-ok);" id="live-open-status">Open today</p>
+          </div>
+          <div class="fact-bar-item">
+            <span class="pv-kicker">03 · Desk</span>
             <h2>Call or Write</h2>
-            <p><a href="tel:+918041238890" class="tabular" style="color:var(--ink);">+91 80 4123 8890</a><br><a href="mailto:care@pranaveda.in" style="color:var(--accent);">care@pranaveda.in</a></p>
-            <p style="font-size:0.82rem;">Avg. reply: under 2 hrs</p>
-          </article>
+            <p><a href="tel:+918041238890" class="tabular" style="color:var(--ink);">+91 80 4123 8890</a> · <a href="mailto:care@pranaveda.in" style="color:var(--accent);">care@pranaveda.in</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -173,6 +171,112 @@
       </div>
     </section>
 
+    <!-- Google-Style Visitor Reviews right below the Location Map -->
+    <section class="pv-section" id="c-reviews" aria-labelledby="c-reviews-heading">
+      <div class="wrap">
+        <div class="pv-section-head is-center">
+          <div>
+            <span class="pv-kicker">Visitor Reviews</span>
+            <h2 id="c-reviews-heading" data-reveal="heading">What patients say about visiting us.</h2>
+          </div>
+          <div class="reviews-summary" aria-label="4.9 out of 5 stars from 128 Google reviews">
+            <span class="review-g-badge" aria-hidden="true">G</span>
+            <strong>4.9</strong>
+            <span class="review-stars" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </span>
+            <span>Google Maps · 128 reviews</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid cols-2" data-reveal="stagger">
+          <article class="review-card">
+            <div class="review-head">
+              <div class="review-avatar tone-pine" role="img" aria-label="Karthik Nair profile icon">KN</div>
+              <div class="review-author">
+                <strong>Karthik Nair</strong>
+                <span>Local Guide · Bengaluru</span>
+              </div>
+              <span class="review-time">1 wk ago</span>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p>“Easy parking right inside the gate and a spotless stone hydrotherapy suite. Staff explain every step calmly.”</p>
+            <span class="review-tag">Hydrotherapy</span>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="review-avatar tone-sage" role="img" aria-label="Neha Bhatia profile icon">NB</div>
+              <div class="review-author">
+                <strong>Neha Bhatia</strong>
+                <span>Verified Patient · HSR Layout</span>
+              </div>
+              <span class="review-time">3 wks ago</span>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p>“Online booking and itemized receipts made everything smooth. Quiet lane just minutes from Indiranagar Metro.”</p>
+            <span class="review-tag">Initial Consultation</span>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="review-avatar tone-gold" role="img" aria-label="Suresh Rao profile icon">SR</div>
+              <div class="review-author">
+                <strong>Suresh Rao</strong>
+                <span>Verified Patient · Ulsoor</span>
+              </div>
+              <span class="review-time">1 mo ago</span>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p>“Wheelchair ramp and ground-floor suites made visits effortless for my father.”</p>
+            <span class="review-tag">Mineral Mud &amp; Clay</span>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <div class="review-avatar tone-clay" role="img" aria-label="Priyanka Iyer profile icon">PI</div>
+              <div class="review-author">
+                <strong>Priyanka Iyer</strong>
+                <span>Verified Patient · Whitefield</span>
+              </div>
+              <span class="review-time">2 mos ago</span>
+            </div>
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p>“The 60-minute consult actually listened instead of rushing. Worth the drive across town.”</p>
+            <span class="review-tag">Yoga Chikitsa</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Care Support Desks -->
     <section class="pv-section band-clay" id="c-support" aria-labelledby="support-heading">
       <div class="wrap">
@@ -182,22 +286,15 @@
             <h2 id="support-heading" data-reveal="heading">How our front desk helps you prepare.</h2>
           </div>
         </div>
-        <div class="info-trio" data-reveal="stagger">
-          <article class="info-card">
-            <span class="pv-kicker">Desk 01</span>
-            <h3>New Patient Intake</h3>
-            <p>Bring recent blood work or imaging if available. We send fasting tips and physician guidance ahead of morning evaluations.</p>
-          </article>
-          <article class="info-card">
-            <span class="pv-kicker">Desk 02</span>
-            <h3>Mobility Accessibility</h3>
-            <p>Ground-floor hydrotherapy and mud therapy suites, step-free entrance ramp, and a dedicated shaded drop-off bay inside the gate.</p>
-          </article>
-          <article class="info-card">
-            <span class="pv-kicker">Desk 03</span>
-            <h3>Billing &amp; Receipts</h3>
-            <p>Every confirmed session generates a numbered printable INR invoice inside your Patient Portal for personal or tax records.</p>
-          </article>
+        <div class="split-list" data-reveal="up">
+          <div class="split-list-media">
+            <img src="assets/sanctuary-garden.jpg" width="1400" height="933" loading="lazy" alt="Quiet limestone path leading into Prana Veda garden courtyard">
+          </div>
+          <div class="ruled-rows">
+            <div class="ruled-row"><strong>Patient Intake</strong><span>Optional lab reports before morning visits</span></div>
+            <div class="ruled-row"><strong>Accessibility</strong><span>Ground-floor suites &amp; step-free ramp</span></div>
+            <div class="ruled-row"><strong>Billing &amp; Receipts</strong><span>Printable INR invoices in Patient Portal</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -236,23 +333,23 @@
             <span class="pv-kicker">Transit &amp; Landmarks</span>
             <h2 id="dir-heading" data-reveal="heading">Getting to 42 Banyan Grove Road</h2>
           </div>
-          <p data-reveal="up">Tucked down a quiet tree-lined lane off 12th Main, away from traffic noise yet minutes from the Metro.</p>
+          <p data-reveal="up">A quiet lane off 12th Main, minutes from the Metro.</p>
         </div>
         <div class="info-trio" data-reveal="stagger">
           <article class="info-card">
             <span class="pv-kicker">Namma Metro</span>
             <h3>Indiranagar Station</h3>
-            <p>Purple Line exit towards 100 Feet Road — an easy 8-minute walk or 3-minute auto ride down 12th Main.</p>
+            <p>8-min walk or 3-min auto from Purple Line exit.</p>
           </article>
           <article class="info-card">
-            <span class="pv-kicker">Parking &amp; Drop-off</span>
+            <span class="pv-kicker">Parking</span>
             <h3>Complimentary Bays</h3>
-            <p>Shaded two-wheeler and car parking inside the courtyard gate, plus a covered step-free wheelchair drop-off porch.</p>
+            <p>Shaded car, two-wheeler &amp; wheelchair drop-off inside.</p>
           </article>
           <article class="info-card">
-            <span class="pv-kicker">Quiet Entrance</span>
-            <h3>Gate Check-in</h3>
-            <p>Look for the limestone pillar plaque off 12th Main cross lane; phones are silenced upon entering the garden verandah.</p>
+            <span class="pv-kicker">Entrance</span>
+            <h3>Quiet Check-in</h3>
+            <p>Limestone plaque off 12th Main cross lane.</p>
           </article>
         </div>
       </div>
@@ -330,7 +427,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="js/data.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
   <script src="js/store.js?v=2"></script>
   <script src="js/site.js?v=7" defer></script>
   <script type="module" src="js/motion.js"></script>
